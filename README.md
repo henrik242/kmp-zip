@@ -22,11 +22,13 @@ All ZIP, GZIP, and crypto logic is implemented in common Kotlin. Platform-specif
 
 - **JVM** (Java 8 baseline, class version 52; also consumable from Android, minSdk 21)
 - **iosArm64**, **iosSimulatorArm64**
-- **macosArm64**, **macosX64**
+- **macosArm64**
 - **linuxX64**, **linuxArm64**
 - **mingwX64**
 - **js** (browser, Node 20+) — see [JS notes](#js-and-wasmjs-notes) below
 - **wasmJs** (browser, Node 20+) — see [JS notes](#js-and-wasmjs-notes) below
+
+**Intel Macs (`macosX64`):** Kotlin 2.5.0 no longer compiles for this target, so 3.0.0 and later do not support it. Use 2.1.0, the last version that publishes `macosX64` and the `kmpzip-macos-x64` CLI binary ([release](https://github.com/henrik242/kmp-zip/releases/tag/v2.1.0)).
 
 The published JVM artifacts are compiled with `jvmTarget = 1.8` and `-Xjdk-release=1.8`, so they emit class version 52 and link only against Java 8 APIs, and the published Gradle metadata declares `org.gradle.jvm.version = 8`. CI checks the class version of every published jar, runs the JVM test suites on a real JDK 8, and resolves the published artifact from a Java 8 consumer build.
 
@@ -632,7 +634,7 @@ Prebuilt binaries for macOS, Linux, and Windows are also attached to each [GitHu
 Alternatively, build a native binary from source:
 
 ```sh
-./gradlew :kmp-zip-cli:linkReleaseExecutableMacosArm64   # or MacosX64, LinuxX64, LinuxArm64, MingwX64
+./gradlew :kmp-zip-cli:linkReleaseExecutableMacosArm64   # or LinuxX64, LinuxArm64, MingwX64
 kmp-zip-cli/build/bin/macosArm64/releaseExecutable/kmpzip-macos-arm64 <command> [options] [args]
 ```
 
