@@ -89,16 +89,16 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation("no.synth:kmp-zip:2.1.0")
+                implementation("no.synth:kmp-zip:3.0.0")
 
                 // Optional: kotlinx-io adapters
-                implementation("no.synth:kmp-zip-kotlinx:2.1.0")
+                implementation("no.synth:kmp-zip-kotlinx:3.0.0")
 
                 // Optional: OkIO adapters
-                implementation("no.synth:kmp-zip-okio:2.1.0")
+                implementation("no.synth:kmp-zip-okio:3.0.0")
 
                 // Optional: the zlib codec alone, without kmp-zip
-                implementation("no.synth:kmp-zlib:2.1.0")
+                implementation("no.synth:kmp-zlib:3.0.0")
             }
         }
     }
@@ -702,7 +702,7 @@ To run the JVM tests on a real JDK 8 (it must already be installed):
 ```sh
 ./gradlew jvmTest -Ptest.jvm=8
 ./gradlew publishToMavenLocal && scripts/check-java8-artifacts.sh
-./gradlew -p scripts/java8-consumer run -PkmpzipVersion=2.1.0
+./gradlew -p scripts/java8-consumer run -PkmpzipVersion=3.0.0
 ```
 
 The kmp-zlib throughput benchmark is skipped unless `-Pkmpzlib.bench` is set. It prints MB/s to stdout and always reruns. Any kmp-zlib test task works, e.g. on js, wasmJs or native:
@@ -719,8 +719,8 @@ The kmp-zlib throughput benchmark is skipped unless `-Pkmpzlib.bench` is set. It
 Tagging a release triggers the GitHub Actions workflow to publish to Maven Central:
 
 ```sh
-git tag v2.1.0
-git push origin v2.1.0
+git tag v3.0.0
+git push origin v3.0.0
 ```
 
 ## License

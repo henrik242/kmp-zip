@@ -4,15 +4,15 @@ All notable changes to this project are documented here. Entries were
 reconstructed from the git tag history. Dates are the tag dates. This project
 follows semantic versioning; the pre-1.0 series broke API where noted.
 
-## Unreleased
-
-### Changed
-- Built with Kotlin 2.5.0.
+## 3.0.0 - 2026-12-09
 
 ### Removed
 - **Breaking:** the macOS Intel (`macosX64`) target and the `kmpzip-macos-x64` CLI
-  binary. Kotlin 2.5.0 no longer compiles for this target, so this is the reason for
-  the major version. Intel Mac users must stay on 2.1.0.
+  binary. Kotlin 2.5.0 no longer compiles for this target. Intel Mac users must stay
+  on 2.1.0. (#65)
+
+### Changed
+- Built with Kotlin 2.5.0. (#65)
 
 ## 2.1.0 - 2026-11-01
 
