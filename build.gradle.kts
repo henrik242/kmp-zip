@@ -4,11 +4,18 @@ import org.gradle.api.tasks.testing.AbstractTestTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension
 import org.jetbrains.kotlin.gradle.targets.jvm.KotlinJvmTarget
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform) apply false
     alias(libs.plugins.maven.publish) apply false
+}
+
+// mocha 11 pins serialize-javascript ^6, which has a known vulnerability. Test tooling only.
+plugins.withType<YarnPlugin> {
+    the<YarnRootExtension>().resolution("serialize-javascript", "^7.1.3")
 }
 
 val testJvm: String? = providers.gradleProperty("test.jvm").orNull
