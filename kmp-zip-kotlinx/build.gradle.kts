@@ -1,4 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -14,7 +13,6 @@ kotlin {
     iosArm64()
     iosSimulatorArm64()
     macosArm64()
-    macosX64()
     linuxX64()
     linuxArm64()
     mingwX64()
@@ -27,7 +25,6 @@ kotlin {
         }
         nodejs()
     }
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser {
             testTask { enabled = false }

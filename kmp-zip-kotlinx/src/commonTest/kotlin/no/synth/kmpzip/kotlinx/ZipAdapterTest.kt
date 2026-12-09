@@ -129,7 +129,7 @@ class ZipAdapterTest {
         output.flush()
 
         val bytes = ByteArray(3)
-        buffer.readAtMostTo(bytes)
+        assertEquals(3, buffer.readAtMostTo(bytes))
         assertEquals(0, bytes[0])
         assertEquals(127, bytes[1])
         assertEquals(-1, bytes[2]) // 255 as signed byte
@@ -171,7 +171,7 @@ class ZipAdapterTest {
         val sink = Buffer()
         assertEquals(5, source.readAtMostTo(sink, 8192))
         val bytes = ByteArray(5)
-        sink.readAtMostTo(bytes)
+        assertEquals(5, sink.readAtMostTo(bytes))
         assertContentEquals(byteArrayOf(0, 127, -128, -1, 42), bytes)
     }
 
